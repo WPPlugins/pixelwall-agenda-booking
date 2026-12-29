@@ -1,0 +1,327 @@
+.pwab{max-width:1200px}.pwab h1{font-size:28px;font-weight:650}.pwab h1 small{font-size:13px;color:#646970;font-weight:400}.pwab-banner{background:#12334d;color:white;padding:24px;border-radius:12px;margin:20px 0}.pwab-banner h2{color:white;margin-top:0}.pwab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}.pwab-card{background:white;border:1px solid #dcdcde;border-radius:10px;padding:20px;margin-bottom:16px}.pwab-card strong{display:block;font-size:32px;color:#1685c5;line-height:1.4}.pwab-card h2{margin-top:0}.pwab select{max-width:100%}
+.pwab-form{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:14px 0}.pwab-form label{display:flex;flex-direction:column;gap:5px}.pwab-form input,.pwab-form select{max-width:240px}.pwab-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.pwab-calendar.pwab-day{grid-template-columns:1fr}.pwab-calendar section{min-height:110px;background:#f5f7fa;padding:8px;border:1px solid #ddd;border-radius:5px;overflow-wrap:anywhere}.pwab-calendar article{background:white;padding:8px;margin:8px 0;font-size:12px}.pwab-calendar article form,.pwab-line form{padding:0;border:0;margin:5px 0;box-shadow:none}.pwab-line{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd}.pwab-nav{display:flex;gap:5px;flex-wrap:wrap}@media(max-width:900px){.pwab-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pwab-days{flex:1 1 100%;border:0;padding:0;margin:0}.pwab-day-presets,.pwab-day-checks{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.pwab-day-checks label{display:inline-flex;align-items:center;gap:5px}.pwab-day-checks input{margin:0}
+.pwab-slot{padding:6px;margin:5px 0;border-radius:4px;font-size:12px;line-height:1.4;color:#173047}.pwab-free{background:#dcfce7;border-left:3px solid #15803d}.pwab-busy{background:#dbeafe;border-left:3px solid #2563eb}.pwab-absent{background:#ffedd5;border-left:3px solid #c2410c}.pwab .pwab-nav a{padding:5px 10px;border:1px solid #b8c6d4;border-radius:4px;text-decoration:none}
+
+.pwab .pwab-slot.pwab-blocked{background:#fee2e2;color:#991b1b;border-left:3px solid #dc2626;}
+.pwab .pwab-slot.pwab-task{background:#f1e9ff;color:#56338b;border-left:3px solid #8053c7}.pwab-task-done>b,.pwab-slot.pwab-task-done .pwab-task-label{text-decoration:line-through;opacity:.75}.pwab-task-add{display:inline-block;margin-top:8px;font-size:12px}.pwab-task-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;align-items:end;padding:16px;background:#f7f8fa;border:1px solid #dcdcde;border-radius:8px;margin:12px 0 24px}.pwab-task-form>label{display:flex;flex-direction:column;gap:6px}.pwab-task-form input:not([type=checkbox]),.pwab-task-form select,.pwab-task-form textarea{box-sizing:border-box;width:100%;max-width:100%}.pwab-task-form .pwab-task-wide{grid-column:1/-1}.pwab-task-form .pwab-task-check{flex-direction:row;align-items:center;align-self:center}.pwab-task-weekdays{display:flex;flex-wrap:wrap;gap:12px;border:0;padding:0}.pwab-task-item{padding:12px 0;border-bottom:1px solid #dcdcde;overflow-wrap:anywhere}.pwab-task-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.pwab-task-inline{display:inline-block;margin:5px 5px 5px 0}.pwab-task-notice{padding:12px;border-left:3px solid #15803d;background:#ecfdf3}.pwab-task-error{border-color:#b91c1c;background:#fee2e2}.pwab-task-panel .pwab-task-actions details summary{cursor:pointer}.pwab-task-panel{scroll-margin-top:45px}
+
+.pwab-quick-button{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:5px;padding:4px 7px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}.pwab-quick-button span{font-size:17px;line-height:1}.pwab .pwab-nav a[aria-current=page]{background:#12334d;color:#fff}.pwab-quick-form{margin:6px 0 0}
+
+
+/* 0.2.17: clearer task cards and chip actions */
+.pwab-task-item{background:#fff;border:1px solid #dbe4ec;border-radius:12px;padding:14px 16px;margin:0 0 12px;box-shadow:0 1px 5px rgba(23,48,71,.04)}
+.pwab-task-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:4px}
+.pwab-task-title{display:block;font-size:18px;line-height:1.3;color:#59738a;font-weight:700}
+.pwab-task-meta{margin:0 0 8px;font-size:13px;line-height:1.45;color:#6d8093}
+.pwab-task-note{margin:0 0 10px;font-size:14px;line-height:1.5;color:#173047}
+.pwab-task-actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:6px}
+.pwab-task-inline{display:inline-block;margin:0}
+.pwab-task-chip,.pwab-delete>summary{display:inline-flex;align-items:center;justify-content:center;min-height:0;padding:5px 10px;border-radius:999px;border:1px solid #c7d4df;background:#f7fafc;color:#48667f;font-size:12px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:none}
+.pwab-task-chip-main{background:#edf5fb;border-color:#bfd4e5;color:#2d5d82}
+.pwab-task-chip-danger{background:#fff7f7;border-color:#e8c6c6;color:#9c4a4a}
+.pwab-task-chip-danger-solid{background:#b42318!important;border-color:#b42318!important;color:#fff!important}
+.pwab-task-actions .button{min-height:0}
+.pwab-delete{display:inline-block;margin:0}.pwab-delete summary{list-style:none;cursor:pointer}.pwab-delete summary::-webkit-details-marker{display:none}.pwab-delete[open]{display:block;width:100%;margin-top:4px;padding-top:6px;border-top:1px dashed #d7e1ea}.pwab-delete[open] summary{margin-bottom:8px}
+.pwab-task-done .pwab-task-title,.pwab-task-done .pwab-task-meta,.pwab-task-done .pwab-task-note{text-decoration:line-through;opacity:.7}
+
+
+/* 0.2.18: task action alignment + subtle blue-grey task card background */
+.pwab-task-item{background:#f5f8fb}
+.pwab-task-actions{align-items:center;row-gap:8px;column-gap:8px}
+.pwab-task-actions > *{display:inline-flex;align-items:center;vertical-align:middle}
+.pwab-task-actions form{margin:0}
+.pwab-task-actions .pwab-task-inline{margin:0!important}
+.pwab-task-actions .button,
+.pwab-delete > summary{height:32px;min-height:32px;padding:0 12px!important;line-height:1;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.pwab-delete[open] > summary{margin-bottom:8px}
+
+/* 0.2.19 — Task cards: shared styling for WordPress and the installed app. */
+.pwab .pwab-task-panel .pwab-task-item {
+  background: #edf3f7;
+  border: 1px solid #d3dfe8;
+  border-left: 3px solid #9bafc1;
+  border-radius: 14px;
+  padding: 17px 18px 16px;
+  margin: 0 0 18px;
+  box-shadow: 0 3px 10px rgba(24,48,71,.055);
+  min-width: 0;
+}
+.pwab .pwab-task-panel .pwab-task-head { margin-bottom: 6px; }
+.pwab .pwab-task-panel .pwab-task-title {
+  color: #45647d;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+.pwab .pwab-task-panel .pwab-task-item .pwab-task-meta {
+  color: #536a7e;
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+.pwab .pwab-task-panel .pwab-task-item .pwab-task-note {
+  color: #334d63;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 12px;
+  padding-left: 10px;
+  border-left: 2px solid #c3d2df;
+  white-space: normal;
+}
+.pwab .pwab-task-panel .pwab-task-item .pwab-task-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  margin: 13px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #d5e0e9;
+}
+.pwab .pwab-task-panel .pwab-task-actions > .pwab-task-inline,
+.pwab .pwab-task-panel .pwab-task-actions > .pwab-delete {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px !important;
+  margin: 0;
+  border: 1px solid #bdcdda;
+  border-radius: 999px;
+  background: #f9fbfd;
+  color: #38566e;
+  font: 650 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+  cursor: pointer;
+}
+.pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip-main {
+  background: #dfeaf3;
+  border-color: #b3c9da;
+  color: #285775;
+}
+.pwab .pwab-task-panel .pwab-task-actions form:has(input[name="status"][value="doing"]) .pwab-task-chip {
+  background: #fff5e5;
+  border-color: #e5d2ac;
+  color: #79531e;
+}
+.pwab .pwab-task-panel .pwab-task-actions form:has(input[name="status"][value="done"]) .pwab-task-chip {
+  background: #e5f2eb;
+  border-color: #bdd8c7;
+  color: #286143;
+}
+.pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip-danger {
+  background: #fcf2f2;
+  border-color: #e3c7c7;
+  color: #963e3e;
+  list-style: none;
+}
+.pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip-danger::-webkit-details-marker { display: none; }
+.pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip:focus-visible {
+  outline: 2px solid #286b9a;
+  outline-offset: 3px;
+}
+@media (hover:hover) {
+  .pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip:hover { filter: brightness(.96); }
+}
+.pwab .pwab-task-panel .pwab-task-actions > .pwab-delete[open] {
+  display: block;
+  flex: 1 0 100%;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px dashed #c5d3df;
+}
+.pwab .pwab-task-panel .pwab-task-actions > .pwab-delete[open] > form {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid #e3c7c7;
+  border-radius: 9px;
+  background: #fffafa;
+  justify-items: start;
+  max-width: 100%;
+}
+.pwab .pwab-task-panel .pwab-task-actions .pwab-delete form label { max-width: 100%; }
+.pwab .pwab-task-panel .pwab-task-actions .pwab-task-chip-danger-solid {
+  background: #b42318 !important;
+  border-color: #b42318 !important;
+  color: #fff !important;
+}
+.pwab .pwab-task-panel .pwab-task-item.pwab-task-done { background: #f1f4f6; border-left-color: #a3b5a9; }
+.pwab .pwab-task-panel .pwab-task-done .pwab-task-title { text-decoration: line-through; opacity: .8; }
+.pwab .pwab-task-panel .pwab-task-done .pwab-task-meta,
+.pwab .pwab-task-panel .pwab-task-done .pwab-task-note { text-decoration: none; opacity: 1; }
+@media(max-width:420px) {
+  .pwab .pwab-task-panel .pwab-task-item { padding: 15px 13px 14px; }
+  .pwab .pwab-task-panel .pwab-task-item .pwab-task-actions { gap: 10px 9px; }
+}
+
+.pwab-pending{background:#fff4d6;border-left:3px solid #b7791f;color:#66430d}
+
+/* 0.3.5 — booking settings: aligned, responsive translation fields */
+.pwab .pwab-booking-language{box-sizing:border-box;min-inline-size:0;margin:22px 0;padding:16px 20px 20px;border:1px solid #dbe4ec;border-radius:10px;background:#f6f9fb}
+.pwab .pwab-booking-language legend{padding:0 10px;font-size:16px;font-weight:650;color:#12334d}
+.pwab .pwab-booking-fields{display:grid;gap:12px;min-width:0}
+.pwab .pwab-booking-fields>label{display:grid;grid-template-columns:minmax(0, 36%) minmax(0,1fr);align-items:center;gap:16px;min-width:0;line-height:1.45;font-weight:500;overflow-wrap:anywhere;color:#173047}
+.pwab .pwab-booking-fields>label>input{box-sizing:border-box;display:block;width:100%;min-width:0;max-width:none;min-height:38px;margin:0;padding:6px 10px;border:1px solid #aab9c6;border-radius:5px;background:#fff;font-weight:400}
+.pwab .pwab-booking-fields>label>input:focus{border-color:#1685c5;box-shadow:0 0 0 1px #1685c5;outline:2px solid transparent}
+.pwab .pwab-booking-urls{margin:16px 0 26px;max-width:100%}
+@media(max-width:960px){.pwab .pwab-booking-fields>label{grid-template-columns:minmax(0,1fr);gap:5px}.pwab .pwab-booking-language{padding:12px}}
+
+/* Commercial Edition : assistant de configuration */
+.pwab-commercial .pwab-setup-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.pwab-commercial .pwab-setup-nav a{display:flex;align-items:center;gap:8px;background:#fff;color:#173047;padding:12px;border:1px solid #d6e1e9;border-radius:9px;text-decoration:none;font-weight:600}
+.pwab-commercial .pwab-setup-nav a b{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:50%;background:#edf3f7;color:#173047}
+.pwab-commercial .pwab-setup-nav a.is-current{background:#12334d;color:#fff;border-color:#12334d}
+.pwab-commercial .pwab-setup-panel{max-width:100%;padding:24px}
+.pwab-commercial .pwab-setup-panel .regular-text,.pwab-commercial .pwab-setup-panel select{max-width:100%}
+.pwab-commercial .pwab-setup-logo{display:flex;align-items:center;gap:16px;margin:20px 0;flex-wrap:wrap}
+.pwab-commercial .pwab-setup-logo input{width:90px;margin-right:8px}
+.pwab-commercial .pwab-setup-logo img{border-radius:12px;object-fit:contain;background:#edf3f7}
+.pwab-commercial .pwab-setup-checks>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #d6e1e9;padding:12px 0}
+.pwab-commercial .pwab-setup-checks>div>strong{flex:1 1 180px}
+.pwab-commercial .pwab-setup-checks>div>span{font-weight:700;min-width:36px}
+.pwab-commercial .pwab-setup-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #d6e1e9;padding-top:16px;margin-top:20px}
+.pwab-commercial .pwab-setup-indicators li{display:flex;align-items:center;gap:10px;margin:9px 0}
+.pwab-commercial .pwab-setup-indicators span{display:inline-block;min-width:96px;padding:4px 8px;border-radius:15px;text-align:center;font-weight:600}
+.pwab-commercial .pwab-setup-ok{background:#e4f5e9;color:#237b40}
+.pwab-commercial .pwab-setup-todo{background:#e8eff5;color:#456680}
+@media(max-width:782px){.pwab-commercial .pwab-setup-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.pwab-commercial .pwab-setup-panel{padding:15px}}
+
+/* 0.4.1 — assistant compact, aides et onglets de langue */
+.pwab-commercial .pwab-setup-panel strong{display:inline;font-size:inherit;line-height:inherit;color:inherit;font-weight:650}
+.pwab-commercial .pwab-setup-panel label:not([for="pwab-setup-logo-id"]){font-size:14px;font-weight:600;color:#173047}
+.pwab-commercial .pwab-setup-panel .pwab-setup-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;padding:12px 0;border-bottom:1px solid #e1e8ed}
+.pwab-commercial .pwab-setup-control{min-width:0}
+.pwab-commercial .pwab-setup-control label,.pwab-commercial .pwab-setup-simple label{display:block;margin:0 0 7px}
+.pwab-commercial .pwab-setup-control input,.pwab-commercial .pwab-setup-control textarea{box-sizing:border-box;width:100%;max-width:none;min-height:38px;margin:0;border:1px solid #aab9c6;border-radius:5px;padding:7px 10px}
+.pwab-commercial .pwab-setup-example{min-width:0;background:#edf3f7;border:1px solid #dce6ec;border-radius:8px;padding:11px 14px;overflow-wrap:anywhere}
+.pwab-commercial .pwab-example-label{display:block;color:#456680;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.pwab-commercial .pwab-example-value,.pwab-commercial [data-signature-preview]{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#173047}
+.pwab-commercial .pwab-setup-example p{margin:5px 0;color:#526578;font-size:12px;line-height:1.5}
+.pwab-commercial .pwab-use-example{margin-top:4px}
+.pwab-commercial .pwab-required{color:#a52626}
+.pwab-commercial .pwab-setup-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.pwab-commercial .pwab-setup-simple{padding:12px;background:#f5f8fa;border:1px solid #dce6ec;border-radius:8px}
+.pwab-commercial .pwab-setup-simple select{width:100%;max-width:100%}
+.pwab-commercial .pwab-setup-logo label{font-size:14px;font-weight:600;color:#173047}
+.pwab-commercial .pwab-setup-checks>div>strong{display:block;font-size:15px;color:#173047}
+.pwab-commercial .pwab-language-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pwab-commercial [hidden]{display:none!important}
+.pwab-commercial .pwab-signature-preview{border:1px solid #dce6ec;border-radius:8px;background:white;padding:15px;margin-top:18px}
+.pwab-commercial .pwab-setup-integration{margin:24px 0;padding:16px;background:#f5f8fa;border-radius:8px}
+.pwab-commercial .pwab-setup-integration h3{margin-top:0}
+@media(max-width:782px){.pwab-commercial .pwab-setup-panel .pwab-setup-field,.pwab-commercial .pwab-setup-pair{grid-template-columns:minmax(0,1fr);gap:10px}.pwab-commercial .pwab-setup-checks>div>strong{flex-basis:100%}}
+
+/* 0.4.1 — tableau de bord et statistiques */
+.pwab .pwab-stats-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0 20px}
+.pwab .pwab-stats-kpis>div{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid #dce6ec;background:#f5f8fa;border-radius:10px}
+.pwab .pwab-stats-kpis span{font-size:13px;color:#43596d;line-height:1.4}
+.pwab .pwab-stats-kpis b{font-size:25px;color:#1685c5;line-height:1.25;font-variant-numeric:tabular-nums}
+.pwab .pwab-stats-scroll{overflow-x:auto;max-width:100%}
+.pwab .pwab-stats-scroll table{min-width:480px}
+.pwab .pwab-stats-chart{display:grid;gap:7px;max-width:900px;padding:10px 0}
+.pwab .pwab-stats-bar{display:grid;grid-template-columns:75px minmax(0,1fr) 50px;gap:12px;align-items:center;font-size:13px;color:#173047}
+.pwab .pwab-stats-track{height:12px;border-radius:8px;background:#edf3f7;overflow:hidden}
+.pwab .pwab-stats-track i{display:block;height:100%;background:#1685c5;border-radius:8px}
+.pwab .pwab-stats-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.pwab .pwab-stats-filters{align-items:end}
+
+/* Commercial Edition 0.4.2 — readable status indicators and compact charts */
+.pwab .pwab-stats-kpis .pwab-stat-confirmed,.pwab .pwab-status-badge.pwab-stat-confirmed{background:#e8f5ec;border-color:#cbe8d4;color:#23743e}
+.pwab .pwab-stats-kpis .pwab-stat-pending,.pwab .pwab-status-badge.pwab-stat-pending{background:#fff4df;border-color:#f1dfb7;color:#925d0a}
+.pwab .pwab-stats-kpis .pwab-stat-cancelled,.pwab .pwab-status-badge.pwab-stat-cancelled{background:#fceaea;border-color:#f0cbcb;color:#a83434}
+.pwab .pwab-stats-kpis :is(.pwab-stat-confirmed,.pwab-stat-pending,.pwab-stat-cancelled) :is(span,b){color:inherit}
+.pwab .pwab-status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid;border-radius:30px;font-weight:600;font-size:12px;white-space:nowrap}
+.pwab .pwab-status-badge:before{content:'';width:6px;height:6px;background:currentColor;border-radius:50%}
+.pwab .pwab-stats-legend{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0;font-size:12px}
+.pwab .pwab-stats-legend span,.pwab .pwab-stats-donut-legend p{display:flex;gap:8px;align-items:center}
+.pwab .pwab-stats-legend i,.pwab .pwab-stats-donut-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.pwab .pwab-stats-columns{display:grid;grid-template-columns:repeat(var(--pwab-n),minmax(26px,1fr));gap:6px;min-width:calc(var(--pwab-n)*32px);padding:12px 4px 12px;align-items:end}
+.pwab .pwab-stats-col{display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;min-width:0;font-size:11px;text-align:center;outline-offset:2px}
+.pwab .pwab-stats-colbar{height:180px;width:100%;max-width:56px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;border-bottom:1px solid #cbd9e2;background:repeating-linear-gradient(to top,transparent 0,transparent 44px,#eaf0f4 44px,#eaf0f4 45px)}
+.pwab .pwab-stats-colbar b{font-size:11px;color:#294459;line-height:14px}
+.pwab .pwab-stats-stack{display:flex;flex-direction:column-reverse;width:78%;max-width:45px;min-height:0;flex-shrink:1;border-radius:4px 4px 0 0;overflow:hidden}
+.pwab .pwab-chart-tip{display:none;position:absolute;z-index:3;bottom:30px;left:50%;transform:translateX(-50%);background:#12334d;color:white;border-radius:6px;padding:8px;width:160px;line-height:1.5;pointer-events:none;box-shadow:0 3px 12px #0002}
+.pwab .pwab-stats-col:first-child .pwab-chart-tip{left:0;transform:none}.pwab .pwab-stats-col:last-child .pwab-chart-tip{left:auto;right:0;transform:none}
+.pwab .pwab-stats-col:hover .pwab-chart-tip,.pwab .pwab-stats-col:focus .pwab-chart-tip{display:block}
+.pwab .pwab-stats-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.pwab .pwab-stats-donut-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:16px 0}
+.pwab .pwab-stats-donut{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pwab .pwab-stats-donut b{width:104px;height:104px;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#173047}
+.pwab .pwab-stats-donut-legend{flex:1;min-width:160px}.pwab .pwab-stats-donut-legend strong{margin-left:auto;white-space:nowrap;color:#173047}
+.pwab .pwab-proposal form{margin:12px 0}.pwab .pwab-proposal h2{margin-top:0}
+@media(max-width:850px){.pwab .pwab-stats-pair{grid-template-columns:minmax(0,1fr)}.pwab .pwab-stats-columns{min-width:calc(var(--pwab-n)*32px)}}
+
+/* 0.4.2.1 — refinements shared by admin and standalone app */
+.pwab .pwab-stats-donut-legend strong{display:inline;font-size:18px;font-weight:650;line-height:1.4}
+.pwab .pwab-stats-donut b{font-size:26px}
+.pwab .pwab-proposal-state strong{display:inline;color:inherit;font-size:inherit;line-height:inherit}
+.pwab .pwab-proposal-state{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pwab .pwab-proposal-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #d6e1eb;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:650;background:#e8eff5;color:#456680}
+.pwab .pwab-proposal-badge::before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.pwab .pwab-proposal-badge.is-pending{background:#fff4df;color:#925d0a;border-color:#f1dfb7}
+.pwab .pwab-proposal-badge.is-accepted{background:#e8f5ec;color:#23743e;border-color:#cbe8d4}
+.pwab .pwab-proposal-notice{padding:10px 12px;border-left:4px solid #b77912;background:#fff4df;color:#173047}
+.pwab .pwab-proposal-notice.notice-success{background:#e8f5ec;border-color:#299b59}
+.pwab .pwab-event-notifications{min-width:0;padding:10px 12px;border:1px solid #cbd9e2;border-radius:8px}
+.pwab .pwab-event-notifications label{display:flex;flex-direction:row;align-items:center;gap:8px;margin:6px 0;line-height:1.4}
+.pwab .pwab-event-notifications input[type=checkbox]{width:16px;height:16px;min-width:16px;flex:none;margin:0}
+
+/* Calendriers externes 0.4.3.1 : styles limités à ce module. */
+.pwab .pwab-calendar-settings strong{display:inline;font-size:inherit;color:inherit;line-height:inherit;font-weight:650}
+.pwab-calendar-settings .pwab-feed-warning{background:#eef3f7;border:1px solid #dce5ec;border-left:3px solid #7894ab;border-radius:8px;padding:12px 15px;margin:12px 0;color:#173047}
+.pwab-calendar-settings .pwab-feed-warning p{margin:6px 0 0}
+.pwab-calendar-settings .pwab-feed-person{border-top:1px solid #dce5ec;padding:18px 0}
+.pwab-calendar-settings h3{font-size:16px;margin:0 0 12px;color:#173047}
+.pwab-calendar-settings .pwab-feed-copyrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.pwab-calendar-settings .pwab-feed-copyrow input{flex:1 1 260px;width:auto;min-width:0;max-width:100%;margin:0}
+.pwab-calendar-settings .pwab-feed-buttons{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pwab-calendar-settings .pwab-feed-copy-status{font-size:13px;color:#456680;min-height:1em;margin:6px 0}
+.pwab-calendar-settings .pwab-feed-preferences{background:#f7f9fb;border:1px solid #dce5ec;border-radius:9px;padding:16px;margin-top:16px}
+.pwab-calendar-settings .pwab-feed-preferences select{display:block;margin:6px 0;max-width:100%;width:100%}
+.pwab-calendar-settings .pwab-feed-check{display:flex!important;align-items:flex-start;gap:9px;margin:12px 0;line-height:1.5}
+.pwab-calendar-settings .pwab-feed-check input{flex:0 0 auto;margin:3px 0 0}
+.pwab-calendar-settings .pwab-feed-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.pwab-calendar-settings .pwab-feed-guide>div{border:1px solid #dce5ec;border-radius:9px;padding:14px;background:#f7f9fb;overflow-wrap:anywhere}
+.pwab-calendar-settings .pwab-feed-guide p{margin:6px 0 0}
+@media(max-width:700px){.pwab-calendar-settings .pwab-feed-guide{grid-template-columns:1fr}.pwab-calendar-settings .pwab-feed-copyrow input{flex-basis:100%;width:100%}}
+
+/* 0.1.0 — shared agenda navigation and spacing. */
+.pwab .pwab-date-nav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px}
+.pwab .pwab-date-nav .pwab-nav-arrow{font-size:22px;min-width:46px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+.pwab .pwab-calendar .pwab-slot{margin-bottom:12px}
+/* Free 0.1.1 – accessible controls, explicit actions, responsive forms */
+.pwab [hidden]{display:none!important}.pwab .pwab-editor-heading,.pwab .pwab-block-heading>h2{border-left:4px solid #1685c5;padding-left:12px}.pwab .pwab-block-heading>h2{border-color:#b42335}.pwab .pwab-block-heading>p{background:#fff5f5;padding:12px;border-radius:8px}.pwab .pwab-form>label{flex:1 1 180px;min-width:0;max-width:320px}.pwab .pwab-form>label>input:not([type=checkbox]),.pwab .pwab-form>label>select,.pwab .pwab-form>label>textarea{width:100%;max-width:100%;box-sizing:border-box}.pwab .pwab-form>label.pwab-check-inline{flex:0 0 auto;flex-direction:row;align-items:center;padding:10px 0}.pwab .pwab-required{display:inline;color:#b42335}.pwab .pwab-form .pwab-result{flex-basis:100%;margin:0}.pwab .pwab-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}.pwab-calendar section.pwab-today{border:2px solid #1685c5}.pwab-slot.pwab-buffer{background:#ede9fe;color:#5b3a91;border-left:3px solid #8053c7}.pwab .pwab-request{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,auto);gap:16px;align-items:start;border:1px solid #dce6ec;border-radius:10px;padding:16px;margin:10px 0;background:#fffdf7}.pwab .pwab-request h3{font-size:18px;line-height:1.3;margin:0}.pwab .pwab-request p{margin:6px 0}.pwab .pwab-count{display:inline-block;background:#fff1c9;color:#755500;border-radius:12px;padding:4px 9px;font-size:12px}.pwab .pwab-approval-form,.pwab .pwab-event-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:flex-start}.pwab .button.pwab-accept{background:#217a45;border-color:#217a45;color:white}.pwab .button.pwab-danger{background:#fff;border-color:#b42335;color:#a61b29}.pwab .pwab-slot .button{font-size:11px;min-height:26px;padding:2px 6px;line-height:1.8;white-space:normal}.pwab .pwab-action-detail{max-width:100%}.pwab .pwab-action-detail summary{list-style:none;cursor:pointer}.pwab .pwab-action-detail summary::-webkit-details-marker{display:none}.pwab .pwab-action-form,.pwab .pwab-reject-fields{background:#fff;border:1px solid #dce6ec;border-radius:6px;padding:9px;margin:6px 0}.pwab .pwab-reject-fields textarea{width:100%;max-width:100%;box-sizing:border-box}.pwab .pwab-action-form p{margin-top:0}.pwab .pwab-action-form .button,.pwab .pwab-reject-fields .button{margin-top:5px}.pwab .pwab-lang-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pwab .pwab-lang-tabs button[aria-pressed=true]{background:#12334d;color:white}.pwab .form-table input:not([type=checkbox]):not([type=color]){width:min(100%,350px)}@media(max-width:782px){.pwab .pwab-request{grid-template-columns:1fr}.pwab .pwab-form>label{max-width:none;flex-basis:100%}}
+.pwab .pwab-buffer-fields{flex:1 1 100%;display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:12px;border:1px solid #dce6ec;border-radius:8px;background:#f6f8fc}.pwab .pwab-buffer-fields legend{font-weight:600;color:#173047}.pwab .pwab-buffer-fields p{flex-basis:100%;margin:0}.pwab .pwab-buffer-fields input[type=number]{width:110px}
+.pwab-week-staff{border:1px solid #dce6ec;border-radius:8px;padding:12px;margin:12px 0}.pwab-week-staff summary{cursor:pointer;font-weight:650}.pwab-week-hours{margin-top:10px}.pwab-week-row{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;padding:7px;border-top:1px solid #e5edf3;gap:8px}.pwab-hour-list{display:flex;gap:8px;flex-wrap:wrap}.pwab-hour-chip{display:inline-flex;align-items:center;gap:8px;background:#eaf5ef;color:#173047;padding:5px 8px;border-radius:6px;margin:3px}.pwab-hour-chip .button{font-size:11px;min-height:24px;line-height:1.5}.pwab-week-row b{font-size:13px}@media(max-width:600px){.pwab-week-row{grid-template-columns:1fr}}
+/* 0.1.2: full-width administrative interface, isolated to Agenda Booking. */
+.wrap.pwab{max-width:none;width:auto;box-sizing:border-box;--pwab-ink:#12334d;--pwab-line:#d6e1e9;--pwab-accent:#1685c5;color:var(--pwab-ink)}
+.pwab .pwab-card{box-shadow:0 2px 12px #12334d07;border-color:var(--pwab-line);border-radius:12px}.pwab .pwab-icon{width:18px;height:18px;flex:0 0 auto;vertical-align:middle}.pwab .pwab-editor-panel{margin:16px 0 22px;background:#fff;border:1px solid var(--pwab-line);border-radius:12px;padding:16px}.pwab .pwab-editor-summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-weight:650;font-size:19px}.pwab .pwab-editor-summary::-webkit-details-marker{display:none}.pwab .pwab-editor-summary>.pwab-icon{width:40px;height:40px;padding:10px;background:#12334d;color:#ffdc19;border-radius:9px;box-sizing:border-box}.pwab .pwab-editor-summary:after{content:'+';margin-left:auto;color:#526675;font-size:24px}.pwab .pwab-editor-panel[open]>.pwab-editor-summary:after{content:'−'}.pwab .pwab-editor-heading,.pwab .pwab-block-heading>h2{border:0;padding:0}.pwab .pwab-editor-heading p.pwab-info,.pwab .pwab-block-heading>p.pwab-info{display:flex;gap:10px;align-items:flex-start;background:#edf5fb;color:#34566f;border:1px solid #c9deed;padding:12px;border-radius:8px}.pwab .pwab-info>.pwab-icon{color:#1685c5}.pwab .pwab-editor-panel>.pwab-form{border:0;box-shadow:none;margin:0;padding:4px 0 0}.pwab .pwab-form-section{flex:1 1 100%;min-width:0;border-top:1px solid #e3eaf0;padding:16px 0}.pwab .pwab-section-title{display:flex;align-items:center;gap:9px;color:#12334d;font-size:16px;font-weight:650;margin:0 0 14px}.pwab .pwab-section-title .pwab-icon{color:#1685c5}.pwab .pwab-field-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}.pwab .pwab-field-grid>label{min-width:0;max-width:none}.pwab .pwab-field-grid>label>input:not([type=checkbox]),.pwab .pwab-field-grid>label>select,.pwab .pwab-field-grid>label>textarea{width:100%;max-width:none;box-sizing:border-box}.pwab .pwab-field-grid>fieldset,.pwab .pwab-field-grid>.pwab-date-duration,.pwab .pwab-field-grid>p.description,.pwab .pwab-field-grid>label:has(textarea){grid-column:1/-1}.pwab .pwab-buffer-fields{min-width:0;box-sizing:border-box;margin:0}.pwab .pwab-buffer-fields .pwab-location-detail{flex:1 1 330px;min-width:0}.pwab .pwab-location-detail input{width:100%;max-width:none}.pwab .pwab-required{white-space:nowrap}.pwab .pwab-calendar-toolbar,.pwab .pwab-calendar-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pwab .pwab-calendar-nav .pwab-nav{margin:0}.pwab .pwab-nav a,.pwab .pwab-staff-filter a{border-radius:7px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}.pwab .pwab-staff-filter a[aria-current=page]{color:#fff;background:#12334d}.pwab .pwab-calendar-scroll{overflow-x:auto;max-width:100%;padding-bottom:4px}.pwab .pwab-calendar.pwab-week,.pwab .pwab-calendar.pwab-month{grid-template-columns:repeat(7,minmax(145px,1fr));gap:8px}.pwab .pwab-calendar.pwab-day{grid-template-columns:minmax(0,1fr)}.pwab .pwab-slot{border-radius:7px;padding:9px;font-size:13px}.pwab .pwab-calendar section{border-radius:8px}.pwab .pwab-action-button,.pwab .pwab-slot .button{display:inline-flex;gap:4px;align-items:center;justify-content:center;border-radius:6px;text-decoration:none;min-height:30px;padding:3px 6px;white-space:normal;line-height:1.25;vertical-align:middle;margin:2px 0}.pwab .pwab-slot .pwab-icon{width:14px;height:14px}.pwab .pwab-slot .pwab-action-button{font-size:12px}.pwab .pwab-slot .pwab-approval-form,.pwab .pwab-slot .pwab-event-actions{gap:4px}.pwab .pwab-calendar.pwab-week .pwab-slot .pwab-action-button{max-width:100%}.pwab .pwab-modal{border:1px solid #d6e1e9;border-radius:14px;padding:24px;color:#12334d;background:#fff;width:min(480px,calc(100vw - 40px));max-height:calc(100vh - 60px);overflow:auto;box-shadow:0 20px 70px #12334d40;box-sizing:border-box;z-index:999999}.pwab .pwab-modal::backdrop{background:#12334d80}.pwab .pwab-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.pwab .pwab-modal-heading .pwab-section-title{margin:0}.pwab .pwab-modal-close,.pwab .pwab-toast-close{background:transparent;border:0;color:#526675;cursor:pointer;padding:5px;font-size:0}.pwab .pwab-modal-close .pwab-icon,.pwab .pwab-toast-close .pwab-icon{width:19px;height:19px}.pwab .pwab-modal .pwab-action-form,.pwab .pwab-modal .pwab-reject-fields{border:0;padding:0;margin:0}.pwab .pwab-modal label{display:grid;gap:7px}.pwab .pwab-modal textarea{width:100%;box-sizing:border-box;min-height:100px}.pwab .pwab-modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.pwab .pwab-modal .button{font-size:14px;min-height:38px;padding:6px 12px;white-space:normal;margin:6px 6px 0 0}.pwab .pwab-toast{position:fixed;right:24px;top:48px;z-index:99999;display:flex;gap:12px;align-items:flex-start;max-width:calc(100vw - 48px);width:340px;background:#fff;border:1px solid #b9dfc7;border-left:4px solid #258447;border-radius:10px;padding:16px;box-shadow:0 8px 36px #12334d25;box-sizing:border-box}.pwab .pwab-toast>.pwab-icon{color:#258447;width:24px;height:24px}.pwab .pwab-toast>div{flex:1}.pwab .pwab-toast strong{color:#166534}.pwab .pwab-toast p{margin:5px 0 0}.pwab .pwab-inline-error{background:#fff3f3;border:1px solid #edc5c5;border-radius:8px;padding:10px 12px;color:#843535}.pwab .pwab-inline-error>.pwab-icon{color:#b42335}.pwab .pwab-kpi{background:#f5f8fa;border:1px solid #dce6ec;border-radius:9px;padding:16px}.pwab .pwab-fullscreen{position:fixed;inset:32px 0 0;z-index:99990;overflow:auto;margin:0;border-radius:0;padding:22px;background:#fff}.pwab-calendar-fullscreen{overflow:hidden}.pwab .pwab-fullscreen .pwab-calendar-toolbar{position:sticky;top:-22px;background:#fff;z-index:2;padding:12px 0}.pwab .pwab-form-section .pwab-buffer-fields p.description{font-size:13px}.pwab .pwab-editor-panel input[type=submit]{min-height:40px;border-radius:7px}.pwab .pwab-request{border-radius:12px}.pwab .form-table .pwab-date-trigger{max-width:350px}.pwab .pwab-editor-panel .pwab-date-trigger{max-width:none;width:100%}.pwab .pwab-editor-panel .pwab-field-grid>.pwab-date-duration{margin:0}
+@media(max-width:1300px){.pwab .pwab-field-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:782px){.wrap.pwab{margin-right:10px}.pwab .pwab-card,.pwab .pwab-editor-panel{padding:12px}.pwab .pwab-field-grid{grid-template-columns:minmax(0,1fr)}.pwab .pwab-calendar.pwab-week,.pwab .pwab-calendar.pwab-month{grid-template-columns:repeat(7,minmax(170px,1fr))}.pwab .pwab-calendar.pwab-day{grid-template-columns:minmax(0,1fr)}.pwab .pwab-calendar-nav{align-items:flex-start}.pwab .pwab-toast{top:52px;right:12px;max-width:calc(100vw - 24px)}.pwab .pwab-fullscreen{inset:46px 0 0;padding:12px}.pwab .pwab-editor-summary{font-size:16px}.pwab .pwab-modal{padding:18px}}
+.pwab .pwab-location-source{flex-direction:row;align-items:center;gap:8px;flex:1 1 100%}.pwab .pwab-location-source input[type=checkbox]{margin:0}.pwab .pwab-field-settings td{padding:5px 10px 5px 0}.pwab .pwab-field-settings select{min-width:125px}
+/* V0.1.3 */
+.pwab .pwab-toast.pwab-toast-info{border-color:#b9d8ed;border-left-color:#1984bd}.pwab .pwab-toast-info strong,.pwab .pwab-toast-info>.pwab-icon{color:#1984bd}.pwab .pwab-modal-context{padding:12px;background:#f0f5f8;border-radius:8px;line-height:1.6}.pwab .pwab-email-hint{color:#a61b29;font-weight:500}.pwab .pwab-location-preview{flex-basis:100%;background:#edf5fb;padding:10px;border-radius:6px}.pwab .pwab-calendar-nav .pwab-nav a,.pwab .pwab-calendar-nav .pwab-nav .pwab-nav-arrow{height:42px;min-height:42px;padding:7px 12px;line-height:1.2}.pwab .pwab-field-grid input:not([type=checkbox]),.pwab .pwab-field-grid select,.pwab .pwab-field-grid textarea{border-radius:6px;border-color:#b8c8d5}.pwab .pwab-kpi>.pwab-icon{color:#1984bd;width:22px;height:22px;margin-bottom:5px}
+
+/* 0.1.4: settings, journal and label alignment */
+.pwab .pwab-settings-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}.pwab .pwab-settings-nav .button{display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border-color:#cbd9e2;background:#fff;color:#12334d;font-weight:600}.pwab .pwab-settings-nav [aria-current=page]{background:#12334d;color:#fff;border-color:#12334d;border-bottom:3px solid #ffdc19}.pwab [data-pwab-group][hidden],.pwab [data-pwab-settings-extra][hidden]{display:none!important}.pwab [data-pwab-settings] .form-table{margin-top:0}.pwab [data-pwab-settings] h2{border-bottom:1px solid #dce6ec;padding-bottom:10px;margin:24px 0 12px}.pwab .pwab-email-label{display:inline;line-height:1.5}.pwab .pwab-email-mark{color:#a61b29;display:inline;margin-left:2px}.pwab .pwab-email-mark[hidden]{display:none!important}.pwab input.pwab-email-invalid{border-color:#b32d2e;box-shadow:0 0 0 1px #b32d2e22}.pwab .pwab-kpi{display:grid;grid-template-columns:28px 1fr;column-gap:10px;row-gap:8px;align-items:center}.pwab .pwab-kpi>.pwab-icon{margin:0}.pwab .pwab-kpi>strong{grid-column:1/-1}.pwab .pwab-proposal-decision{display:block;margin:8px 0}.pwab .pwab-proposal-decision[open]{padding:12px;border:1px solid #dce6ec;border-radius:8px;background:#f5f8fa}.pwab .pwab-proposal-decision textarea{display:block;max-width:100%;width:280px}.pwab .pwab-journal-filter{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.pwab .pwab-journal-filter label{display:grid;gap:6px;min-width:120px}.pwab .pwab-journal-filter label input,.pwab .pwab-journal-filter label select{width:100%;max-width:260px}.pwab .pwab-journal-scroll{overflow-x:auto}.pwab .pwab-journal-scroll table{min-width:980px}.pwab .pwab-journal-state{font-weight:600}.pwab .pwab-state-sent{color:#237a48}.pwab .pwab-state-failed{color:#a61b29}.pwab .pwab-state-pending{color:#8a5b10}
+.pwab .pwab-catalog-modal{width:min(680px,calc(100vw - 32px))}.pwab .pwab-catalog-modal .pwab-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0;box-shadow:none;padding:8px 0;margin:0}.pwab .pwab-catalog-modal .pwab-form>label{min-width:0}.pwab .pwab-catalog-modal .pwab-form>label input:not([type=checkbox]),.pwab .pwab-catalog-modal .pwab-form>label select{width:100%}.pwab .pwab-catalog-modal .pwab-form .submit{grid-column:1/-1}@media(max-width:600px){.pwab .pwab-catalog-modal .pwab-form{grid-template-columns:1fr}}
+
+/* Compact notification journal typography; dashboard counters remain large. */
+.pwab .pwab-journal-scroll .pwab-journal-title{display:block;font-size:14px;font-weight:650;line-height:1.45;color:#173047;overflow-wrap:anywhere}
+.pwab .pwab-journal-scroll .pwab-journal-subject{display:block;font-size:12px;font-weight:400;line-height:1.45;color:#526675;margin-top:3px;overflow-wrap:anywhere}
